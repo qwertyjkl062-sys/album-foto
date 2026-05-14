@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+    <title>Album Foto Romantis | Untuk さん</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #ffd166;
+            --accent: #a1c4fd;
+            --dark: #333;
+            --light: #fff;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a1c4fd 100%);
+            --glow: 0 0 20px rgba(255, 107, 139, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 1s ease;
+            position: relative;
+        }
+
+        body.splash-lock {
+            overflow: hidden;
+        }
+
+        .hearts,
+        .bubbles,
+        .floating-hearts,
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: float 8s linear infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: rise 15s linear infinite;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: var(--primary);
+            opacity: 0;
+            animation: float-heart 10s linear infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow), var(--glow);
+            margin-bottom: 15px;
+            transition: transform 0.5s ease;
+            animation: pulse 2s infinite, rotate 20s linear infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo:before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, var(--primary), transparent, var(--accent), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        .logo h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: var(--light);
+            text-shadow: 0 0 10px rgba(255, 107, 139, 0.7);
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.2);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        .title h2 {
+            font-size: 36px;
+            color: var(--light);
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            font-family: 'Dancing Script', cursive;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .title p {
+            font-size: 18px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.7), var(--glow);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 107, 139, 0), var(--glow);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 139, 0), var(--glow);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 107, 139, 0.8);
+            }
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease;
+            position: relative;
+        }
+
+        .message {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow), var(--glow);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+            order: 2;
+        }
+
+        .message:hover {
+            transform: translateY(-5px);
+        }
+
+        .message::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent), var(--secondary));
+        }
+
+        .message h3 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            position: relative;
+        }
+
+        .message h3:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+
+        .message-content {
+            position: relative;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .message-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .message-footer {
+            text-align: right;
+            font-style: italic;
+            margin-top: 20px;
+            color: var(--primary);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .message-footer:before {
+            content: "~";
+            margin-right: 5px;
+        }
+
+        /* ========================
+           MODERN 3D GALLERY
+           ======================== */
+        .modern-3d-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow), var(--glow);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            order: 1;
+            background: linear-gradient(135deg, rgba(255, 154, 158, 0.25) 0%, rgba(250, 208, 196, 0.25) 50%, rgba(161, 196, 253, 0.25) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            min-height: 300px;
+        }
+
+        #modern3dGallery {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: grab;
+        }
+
+        #modern3dGallery:active {
+            cursor: grabbing;
+        }
+
+        #modern3dGallery .gallery-loading-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+            text-shadow: 0 0 15px rgba(255, 107, 139, 0.8);
+            pointer-events: none;
+            z-index: 10;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Music Controls */
+        .music-controls {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .music-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .music-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        .btn-delete {
+            background: #ff4444;
+        }
+        .btn-edit {
+            background: #4CAF50;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .volume-slider {
+            width: 150px;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(255, 107, 139, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--dark);
+            padding: 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========================
+           GALLERY SECTION
+           ======================== */
+        .gallery-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 0;
+            color: var(--light);
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        .gallery-title:before,
+        .gallery-title:after {
+            content: '❤';
+            margin: 0 15px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-section h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .input-group input,
+        .input-group textarea {
+            padding: 12px;
+            border: 2px solid rgba(255, 107, 139, 0.3);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 107, 139, 0.2);
+        }
+
+        .file-upload {
+            position: relative;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border: 2px dashed rgba(255, 107, 139, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            justify-content: center;
+            background: rgba(255, 107, 139, 0.05);
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 139, 0.1);
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        /* =========================================== */
+        /* SLIDER & CARD STYLES */
+        /* =========================================== */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: transparent;
+            margin-top: 0;
+            padding-top: 10px;
+            width: 100%;
+            min-height: auto;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.8s ease;
+            align-items: flex-start;
+        }
+
+        .slide {
+            min-width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 15px;
+            align-items: flex-start;
+        }
+
+        /* KARTU DENGAN UKURAN TETAP DAN KONSISTEN */
+        .card {
+            flex: 0 0 calc(20% - 12px);
+            max-width: calc(20% - 12px);
+            min-width: calc(20% - 12px);
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 330px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), var(--glow);
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 139, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .card:hover:before {
+            opacity: 1;
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 185px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-content {
+            padding: 12px;
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word;
+            min-height: 42px;
+            line-height: 1.4;
+        }
+
+        .card h4:before {
+            content: '❤';
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word;
+            margin-top: 4px;
+            flex-grow: 1;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .card:hover .card-actions {
+            opacity: 1;
+        }
+
+        .card-action-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .card-action-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .card-action-btn.delete:hover {
+            background: #ff4444;
+        }
+
+        /* Controller slider */
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+            gap: 20px;
+        }
+
+        .slider-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+        }
+
+        .slider-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        .slider-indicators {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 280px;
+        }
+
+        .indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 107, 139, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .indicator.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Love Message */
+        .love-message {
+            text-align: center;
+            margin: 50px 0;
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-message::before {
+            content: "❝";
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 70px;
+            color: var(--primary);
+            opacity: 0.2;
+        }
+
+        .love-message::after {
+            content: "❞";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 70px;
+            color: var(--primary);
+            opacity: 0.2;
+        }
+
+        .love-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .love-message h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+
+        .love-message p {
+            font-size: 18px;
+            line-height: 1.6;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--light);
+            font-size: 16px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1), var(--glow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+        }
+        .theme-toggle i {
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        /* Modal for Full-size Image */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+            padding: 15px;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 100%;
+            max-height: 90%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 107, 139, 0.5);
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.5);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+            background: rgba(255, 107, 139, 0.8);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255, 107, 139, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-nav.prev {
+            left: 25px;
+        }
+        .modal-nav.next {
+            right: 25px;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), var(--glow);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* ========================
+           RESPONSIVE
+           ======================== */
+        @media (max-width: 1023px) {
+            .card {
+                flex: 0 0 calc(33.333% - 12px);
+                max-width: calc(33.333% - 12px);
+                min-width: calc(33.333% - 12px);
+                height: 310px;
+            }
+            .card-img-container {
+                height: 170px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .card {
+                flex: 0 0 calc(50% - 12px);
+                max-width: calc(50% - 12px);
+                min-width: calc(50% - 12px);
+                height: 290px;
+            }
+            .card-img-container {
+                height: 155px;
+            }
+            .modern-3d-wrapper {
+                height: 320px;
+                min-height: 260px;
+            }
+            .modal-nav {
+                width: 45px;
+                height: 45px;
+            }
+            .modal-nav.prev {
+                left: 15px;
+            }
+            .modal-nav.next {
+                right: 15px;
+            }
+            .message h3 {
+                font-size: 28px;
+            }
+            .love-message h3 {
+                font-size: 32px;
+            }
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            .logo h1 {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+            .title h2 {
+                font-size: 30px;
+            }
+            .card-actions {
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+            .message {
+                order: 1;
+            }
+            .modern-3d-wrapper {
+                order: 2;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                flex: 0 0 calc(50% - 8px);
+                max-width: calc(50% - 8px);
+                min-width: calc(50% - 8px);
+                height: 270px;
+            }
+            .card-img-container {
+                height: 140px;
+            }
+            .modern-3d-wrapper {
+                height: 280px;
+                min-height: 240px;
+            }
+        }
+
+        .card,
+        .btn,
+        .theme-toggle,
+        .fab,
+        .slider-btn,
+        .indicator {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+        .btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* ========================
+           ENHANCED GLASSMORPHISM
+           ======================== */
+        .message {
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            box-shadow: 0 8px 32px rgba(255, 107, 139, 0.18), 0 2px 8px rgba(161, 196, 253, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        .card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(255, 255, 255, 0.5), var(--glow);
+        }
+        .card:hover {
+            box-shadow: 0 16px 40px rgba(255, 107, 139, 0.22), 0 0 0 1px rgba(255, 107, 139, 0.3), var(--glow);
+        }
+
+        /* Shimmer effect on card hover */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+            transition: none;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .card:hover::after {
+            left: 150%;
+            transition: left 0.55s ease;
+        }
+
+        /* ========================
+           SPLASH SCREEN
+           ======================== */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a1c4fd 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: default;
+            overflow: hidden;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        #splashScreen.fade-out {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        #splashCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+
+        .splash-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            animation: splashFloat linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes splashFloat {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        #splashTextGroup {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #splashFor {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(28px, 6vw, 52px);
+            color: #fff;
+            text-shadow: 0 2px 18px rgba(255, 107, 139, 0.7), 0 0 40px rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+            display: block;
+            pointer-events: none;
+        }
+
+        #splashClick {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(14px, 2.8vw, 18px);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: clamp(12px, 2.5vw, 16px) clamp(28px, 6vw, 52px);
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: splashPulseBtn 2.4s ease-in-out infinite;
+            box-shadow: 0 4px 24px rgba(255, 107, 139, 0.25), 0 0 0 0 rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #splashClick::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transition: left 0.55s ease;
+        }
+
+        #splashClick:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: rgba(255, 255, 255, 0.75);
+            box-shadow: 0 0 32px rgba(255, 107, 139, 0.55), 0 0 60px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(255, 107, 139, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px) scale(1.03);
+            color: #fff;
+        }
+
+        #splashClick:hover::before {
+            left: 150%;
+        }
+
+        #splashClick:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes splashPulseBtn {
+            0%,
+            100% {
+                box-shadow: 0 4px 24px rgba(255, 107, 139, 0.25), 0 0 0 0 rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            }
+            50% {
+                box-shadow: 0 4px 24px rgba(255, 107, 139, 0.45), 0 0 0 10px rgba(255, 255, 255, 0), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @media (max-width: 480px) {
+            #splashClick {
+                font-size: 13px;
+                padding: 11px 32px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Main content - gunakan visibility bukan display:none agar layout tetap terhitung */
+        #mainContent {
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="splash-lock">
+
+    <!-- ======================== SPLASH SCREEN ======================== -->
+    <div id="splashScreen">
+        <canvas id="splashCanvas"></canvas>
+        <div id="splashTextGroup">
+            <span id="splashFor">Untuk さん 💖</span>
+            <button id="splashClick" onclick="dismissSplash()">✨ Mulai ✨</button>
+        </div>
+    </div>
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <div id="mainContent">
+
+        <!-- Background Effects -->
+        <div class="hearts" id="hearts"></div>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="sparkles" id="sparkles"></div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast" style="position:fixed;top:80px;right:20px;background:white;padding:15px 20px;border-radius:10px;z-index:3000;transform:translateX(400px);transition:0.5s;display:flex;gap:10px;">
+            <i class="fas" id="toastIcon"></i>
+            <span id="toastMessage"></span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-palette"></i>
+        </div>
+
+        <!-- Floating Action Button -->
+        <div class="fab" id="fab">
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+
+            <!-- Header -->
+            <header>
+                <div class="logo">
+                    <h1>❤</h1>
+                </div>
+                <div class="title">
+                    <h2>Album Foto さん</h2>
+                    <p>Untuk Satu-Satunya yang Mengisi Relung Jiwaku 💖</p>
+                </div>
+            </header>
+
+            <!-- Hero Section dengan Modern 3D Gallery -->
+            <section class="hero">
+
+                <div class="message">
+                    <h3>Untuk さん,</h3>
+                    <div class="message-content">
+                        <p>Di antara miliaran manusia di dunia ini, aku bersyukur sekali bertemu denganmu. Setiap detik bersamamu adalah anugerah yang tak ternilai. Kamu adalah alasan di balik setiap senyumku, sumber kekuatanku di kala lelah, dan cahaya yang menerangi hidupku.</p>
+                        <p>Melalui album ini, aku ingin mengabadikan setiap momen berharga yang kita lalui bersama. Setiap foto adalah cerita, setiap senyuman adalah kenangan, dan setiap tatapan adalah bukti cinta kita yang tak terbatas.</p>
+                        <p>Terima kasih telah menjadi separuh jiwaku, teman terbaikku, dan cinta sejatiku. Aku tak bisa membayangkan hidup tanpamu.</p>
+                    </div>
+                    <div class="message-footer">
+                        <p>Selamanya milikmu,<br><strong>Yang Selalu Mencintaimu Lebih Dari Kata</strong></p>
+                    </div>
+
+                    <!-- Music Controls -->
+                    <div class="music-controls">
+                        <div class="music-title">Lagu Latar Untuk さん</div>
+                        <div class="music-buttons">
+                            <button class="btn" id="playMusic"><i class="fas fa-play"></i> Putar Lagu</button>
+                            <button class="btn" id="stopMusic"><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                        <div class="volume-control">
+                            <span><i class="fas fa-volume-up"></i></span>
+                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="1.0">
+                        </div>
+                        <div class="music-status" id="musicStatus">Mempersiapkan musik...</div>
+                    </div>
+                </div>
+
+                <!-- MODERN 3D GALLERY -->
+                <div class="modern-3d-wrapper" id="modern3dContainer">
+                    <div id="modern3dGallery">
+                        <div class="gallery-loading-indicator" id="galleryLoadingIndicator">✨ Memuat galeri 3D... ✨</div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h3>✨ Tambah Foto Kenangan ✨</h3>
+                <div class="upload-form">
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="photoFile">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Pilih Foto (JPG, PNG, GIF)</span>
+                        </label>
+                        <input type="file" id="photoFile" accept="image/*">
+                    </div>
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                    <div class="input-group">
+                        <label for="photoTitle">Judul Foto</label>
+                        <input type="text" id="photoTitle" placeholder="Masukkan judul foto...">
+                    </div>
+                    <div class="input-group">
+                        <label for="photoDesc">Deskripsi Foto</label>
+                        <textarea id="photoDesc" rows="3" placeholder="Ceritakan tentang momen ini..."></textarea>
+                    </div>
+                    <button class="upload-btn" id="uploadPhoto">
+                        <i class="fas fa-plus-circle"></i> Tambah Foto
+                    </button>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section class="gallery-section">
+                <h2 class="gallery-title">Foto Ayang さん</h2>
+                <div class="slider-container">
+                    <div class="slider" id="slider">
+                        <!-- Slides will be added dynamically -->
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn prev-btn" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="slider-indicators" id="sliderIndicators">
+                            <!-- Indicators will be added dynamically -->
+                        </div>
+                        <button class="slider-btn next-btn" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Love Message -->
+            <section class="love-message">
+                <h3>Janji Untuk Selamanya</h3>
+                <p>喜びも悲しみも、いつもあなたのそばにいることを誓います。心から、無条件に、そして永遠にあなたを愛することを誓います。あなたと出会って、私は真の幸福の意味を見つけました。あなたは神が私に与えてくれた最も美しい運命です</p>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <p>Dibuat dengan ❤️ tulus dari lubuk hati paling dalam | Hanya Untukmu, Kekasihku</p>
+            </footer>
+        </div>
+
+        <!-- Image Modal -->
+        <div class="modal" id="imageModal">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <button class="modal-nav prev" id="modalPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="modal-nav next" id="modalNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="modal-content">
+                <img id="modalImage" src="" alt="Foto Besar">
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div class="modal" id="editModal">
+            <div style="background:white;padding:35px;border-radius:20px;max-width:500px;width:90%;">
+                <h2 style="font-family:'Dancing Script',cursive;color:var(--primary);margin-bottom:20px;">Edit Foto</h2>
+                <div class="input-group" style="margin-bottom:15px;">
+                    <label for="editPhotoTitle">Judul Foto</label>
+                    <input type="text" id="editPhotoTitle" placeholder="Judul foto...">
+                </div>
+                <div class="input-group" style="margin-bottom:15px;">
+                    <label for="editPhotoDesc">Deskripsi Foto</label>
+                    <textarea id="editPhotoDesc" rows="3" placeholder="Deskripsi foto..."></textarea>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;">
+                    <button class="btn btn-edit" id="saveEdit"><i class="fas fa-save"></i> Simpan</button>
+                    <button class="btn" id="cancelEdit" style="background:#888;"><i class="fas fa-times"></i> Batal</button>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end #mainContent -->
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // =============================================
+        // DATA FOTO (localStorage atau default)
+        // =============================================
+        let photos = JSON.parse(localStorage.getItem('albumPhotos')) || [
+            { src: "poto1.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto2.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto3.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto4.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto5.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto6.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto7.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto8.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto9.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto10.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto11.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto12.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto13.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto14.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto15.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto16.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto17.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto18.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto19.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto20.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto21.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto22.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto23.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto24.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto25.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto26.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto27.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto28.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto29.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto30.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto31.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto32.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto33.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto34.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto35.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto36.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto37.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto38.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto39.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto40.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto41.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto42.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto43.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto44.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto45.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto46.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto47.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto48.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto49.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto50.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto51.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto52.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto53.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto54.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto55.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto56.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto57.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto58.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto59.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto60.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto61.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto62.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto63.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto64.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto65.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto66.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto67.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto68.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto69.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto70.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto71.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto72.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto73.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto74.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto75.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto76.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto77.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto78.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto79.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto80.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto81.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto82.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto83.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto84.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto85.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto86.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto87.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto88.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto89.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto90.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto91.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto92.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto93.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto94.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto95.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto96.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto97.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto98.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto99.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto100.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto101.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto102.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto103.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto104.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto105.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto106.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto107.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto108.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto109.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto110.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto111.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto112.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto113.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto114.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto115.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto116.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto117.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto118.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto119.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto120.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto121.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto122.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto123.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto124.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto125.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto126.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto127.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto128.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto129.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto130.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto131.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto132.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto133.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto134.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto135.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto136.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto137.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto138.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto139.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto140.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto141.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto142.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto143.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto144.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto145.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto146.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto147.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto148.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto149.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto150.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto151.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto152.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto153.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto154.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto155.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto156.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto157.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto158.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto159.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto160.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto161.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto162.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto163.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto164.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto165.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto166.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto167.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto168.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto169.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto170.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto171.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto172.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto173.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto174.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto175.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto176.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto177.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto178.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto179.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto180.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+
+            { src: "poto181.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto182.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto183.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto184.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto185.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto186.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto187.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto188.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto189.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" },
+            { src: "poto190.jpg", title: "Foto さん", desc: "Momen spesial bersama さん" }
+        ];
+        // =============================================
+        // IMAGE PRELOAD CACHE (MULAI SEGERA)
+        // =============================================
+        const preloadCache = {};
+
+        function preloadImage(src) {
+            if (!src || preloadCache[src]) return preloadCache[src];
+            // Skip preloading untuk data URL (sudah tersedia)
+            if (src.startsWith('data:')) {
+                const img = new Image();
+                img.src = src;
+                preloadCache[src] = img;
+                return img;
+            }
+            const img = new Image();
+            img.src = src;
+            preloadCache[src] = img;
+            return img;
+        }
+
+        function preloadAllImages() {
+            photos.forEach(photo => preloadImage(photo.src));
+        }
+        // Mulai preload SEMUA gambar SEKARANG
+        preloadAllImages();
+
+        // =============================================
+        // TOAST NOTIFICATION
+        // =============================================
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+            toast.style.transform = 'translateX(0)';
+            toastIcon.className = type === 'success' ? 'fas fa-check-circle' :
+                type === 'error' ? 'fas fa-exclamation-circle' :
+                'fas fa-info-circle';
+            toastMessage.textContent = message;
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+            }, 3000);
+        }
+
+        // =============================================
+        // SAVE PHOTOS
+        // =============================================
+        function savePhotos() {
+            localStorage.setItem('albumPhotos', JSON.stringify(photos));
+        }
+
+        // =============================================
+        // AUDIO SYSTEM
+        // =============================================
+        const music = document.getElementById('bgMusic');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const musicStatus = document.getElementById('musicStatus');
+
+        music.volume = 1.0;
+        volumeSlider.value = 1.0;
+
+        function updateMusicStatus(text, color = '#333') {
+            musicStatus.textContent = text;
+            musicStatus.style.color = color;
+        }
+
+        updateMusicStatus('Klik layar pembuka untuk memulai musik 🎵', '#ff6b8b');
+
+        document.getElementById('playMusic').addEventListener('click', () => {
+            music.play().then(() => {
+                updateMusicStatus('Musik latar sedang diputar', '#4CAF50');
+            }).catch(err => {
+                updateMusicStatus('Gagal memutar musik', '#f44336');
+            });
+        });
+
+        document.getElementById('stopMusic').addEventListener('click', () => {
+            music.pause();
+            updateMusicStatus('Musik dihentikan', '#f44336');
+        });
+
+        volumeSlider.addEventListener('input', () => {
+            music.volume = volumeSlider.value;
+            updateMusicStatus(`Volume: ${Math.round(volumeSlider.value * 100)}%`, '#333');
+        });
+
+        // =============================================
+        // MODERN 3D GALLERY (THREE.JS) - INISIALISASI CEPAT
+        // =============================================
+        const galleryContainer = document.getElementById('modern3dGallery');
+        const galleryWrapper = document.getElementById('modern3dContainer');
+        const loadingIndicator = document.getElementById('galleryLoadingIndicator');
+        let scene, camera, renderer, controls;
+        let photoMeshes = [];
+        const MAX_3D_PHOTOS = 10;
+        let galleryInitialized = false;
+        let allTexturesLoaded = false;
+
+        // Enable Three.js cache
+        THREE.Cache.enabled = true;
+
+        function getGalleryDimensions() {
+            const w = galleryWrapper.clientWidth || galleryContainer.clientWidth || window.innerWidth;
+            const h = galleryWrapper.clientHeight || galleryContainer.clientHeight || 400;
+            return { width: Math.max(w, 100), height: Math.max(h, 100) };
+        }
+
+        function initModern3DGallery() {
+            if (galleryInitialized) return;
+            galleryInitialized = true;
+
+            const dims = getGalleryDimensions();
+
+            scene = new THREE.Scene();
+            scene.background = null;
+
+            camera = new THREE.PerspectiveCamera(45, dims.width / dims.height, 0.1, 1000);
+            camera.position.set(0, 0.5, 5.5);
+            camera.lookAt(0, 0, 0);
+
+            renderer = new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(dims.width, dims.height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            galleryContainer.appendChild(renderer.domElement);
+
+            // Style renderer canvas
+            renderer.domElement.style.display = 'block';
+            renderer.domElement.style.width = '100%';
+            renderer.domElement.style.height = '100%';
+
+            controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.rotateSpeed = 0.5;
+            controls.enableZoom = true;
+            controls.zoomSpeed = 0.8;
+            controls.minDistance = 3;
+            controls.maxDistance = 8;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 0.6;
+            controls.target.set(0, 0, 0);
+            controls.update();
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffccdd, 0.6);
+            directionalLight.position.set(1, 2, 3);
+            scene.add(directionalLight);
+
+            const backLight = new THREE.DirectionalLight(0xaaccff, 0.4);
+            backLight.position.set(-1, -0.5, -2);
+            scene.add(backLight);
+
+            // Buat mesh FOTO SEGERA dengan tekstur dari preload cache
+            createPhotoMeshes();
+
+            // Resize handler
+            window.addEventListener('resize', onGalleryResize);
+            // Visibility change handler (ketika splash dismiss)
+            const observer = new ResizeObserver(() => onGalleryResize());
+            observer.observe(galleryWrapper);
+
+            // Mulai animation loop SEGERA
+            animate3DGallery();
+        }
+
+        function createPhotoMeshes() {
+            // Hapus mesh lama
+            photoMeshes.forEach(mesh => {
+                scene.remove(mesh);
+                if (mesh.material) {
+                    if (mesh.material.map) mesh.material.map.dispose();
+                    mesh.material.dispose();
+                }
+                if (mesh.geometry) mesh.geometry.dispose();
+            });
+            photoMeshes = [];
+
+            const displayPhotos = photos.slice(0, MAX_3D_PHOTOS);
+            const count = displayPhotos.length;
+
+            if (count === 0) {
+                hideLoadingIndicator();
+                return;
+            }
+
+            const radius = 2.3;
+            let texturesLoadedCount = 0;
+            const totalTextures = count;
+
+            function checkAllTexturesLoaded() {
+                texturesLoadedCount++;
+                if (texturesLoadedCount >= totalTextures) {
+                    allTexturesLoaded = true;
+                    hideLoadingIndicator();
+                }
+            }
+
+            displayPhotos.forEach((photo, i) => {
+                const angle = (i / count) * Math.PI * 2;
+                const x = Math.sin(angle) * radius;
+                const z = Math.cos(angle) * radius;
+                const y = Math.sin(angle * 2.5) * 0.4;
+
+                const geometry = new THREE.PlaneGeometry(0.8, 1.0);
+                let material;
+
+                // Cek preload cache dulu
+                const preloaded = preloadCache[photo.src];
+
+                if (preloaded && preloaded.complete && preloaded.naturalWidth > 0) {
+                    // Gambar sudah tersedia di cache, buat tekstur INSTAN
+                    const texture = new THREE.Texture(preloaded);
+                    texture.needsUpdate = true;
+                    texture.minFilter = THREE.LinearFilter;
+                    texture.magFilter = THREE.LinearFilter;
+                    material = new THREE.MeshStandardMaterial({
+                        map: texture,
+                        side: THREE.DoubleSide,
+                        emissive: new THREE.Color(0x221111),
+                        emissiveIntensity: 0.15,
+                        roughness: 0.4,
+                        metalness: 0.1,
+                    });
+                    checkAllTexturesLoaded();
+                } else if (preloaded && !preloaded.complete) {
+                    // Gambar masih loading, gunakan placeholder dulu
+                    material = new THREE.MeshStandardMaterial({
+                        color: new THREE.Color(0xffaabb),
+                        side: THREE.DoubleSide,
+                        emissive: new THREE.Color(0x221111),
+                        emissiveIntensity: 0.15,
+                        roughness: 0.4,
+                        metalness: 0.1,
+                    });
+                    // Tunggu gambar selesai loading
+                    preloaded.onload = () => {
+                        const texture = new THREE.Texture(preloaded);
+                        texture.needsUpdate = true;
+                        texture.minFilter = THREE.LinearFilter;
+                        texture.magFilter = THREE.LinearFilter;
+                        material.map = texture;
+                        material.color = new THREE.Color(0xffffff);
+                        material.needsUpdate = true;
+                        checkAllTexturesLoaded();
+                    };
+                    preloaded.onerror = () => {
+                        checkAllTexturesLoaded();
+                    };
+                } else {
+                    // Fallback: gunakan TextureLoader
+                    material = new THREE.MeshStandardMaterial({
+                        color: new THREE.Color(0xffaabb),
+                        side: THREE.DoubleSide,
+                        emissive: new THREE.Color(0x221111),
+                        emissiveIntensity: 0.15,
+                        roughness: 0.4,
+                        metalness: 0.1,
+                    });
+                    const textureLoader = new THREE.TextureLoader();
+                    textureLoader.load(
+                        photo.src,
+                        (texture) => {
+                            texture.minFilter = THREE.LinearFilter;
+                            texture.magFilter = THREE.LinearFilter;
+                            material.map = texture;
+                            material.color = new THREE.Color(0xffffff);
+                            material.needsUpdate = true;
+                            // Cache untuk penggunaan selanjutnya
+                            if (!preloadCache[photo.src]) {
+                                preloadCache[photo.src] = texture.image;
+                            }
+                            checkAllTexturesLoaded();
+                        },
+                        undefined,
+                        () => {
+                            checkAllTexturesLoaded();
+                        }
+                    );
+                }
+
+                const card = new THREE.Mesh(geometry, material);
+                card.position.set(x, y, z);
+                card.lookAt(0, 0, 0);
+                card.userData = {
+                    photoIndex: i,
+                    baseY: y,
+                    floatOffset: Math.random() * Math.PI * 2
+                };
+
+                scene.add(card);
+                photoMeshes.push(card);
+            });
+
+            // Jika count === 0, sudah di-handle di atas
+            if (count > 0 && allTexturesLoaded === false && totalTextures > 0) {
+                // Tampilkan loading indicator
+                showLoadingIndicator();
+                // Fallback timeout: sembunyikan loading indicator setelah 3 detik
+                setTimeout(() => {
+                    if (!allTexturesLoaded) {
+                        allTexturesLoaded = true;
+                        hideLoadingIndicator();
+                    }
+                }, 3000);
+            }
+        }
+
+        function showLoadingIndicator() {
+            if (loadingIndicator) {
+                loadingIndicator.style.opacity = '1';
+                loadingIndicator.style.display = 'block';
+            }
+        }
+
+        function hideLoadingIndicator() {
+            if (loadingIndicator) {
+                loadingIndicator.style.opacity = '0';
+                setTimeout(() => {
+                    if (loadingIndicator.style.opacity === '0') {
+                        loadingIndicator.style.display = 'none';
+                    }
+                }, 500);
+            }
+        }
+
+        function animate3DGallery() {
+            requestAnimationFrame(animate3DGallery);
+
+            if (!controls || !renderer || !scene || !camera) return;
+
+            controls.update();
+
+            const time = Date.now() * 0.001;
+            photoMeshes.forEach((card) => {
+                const floatY = Math.sin(time * 1.5 + card.userData.floatOffset) * 0.08;
+                card.position.y = card.userData.baseY + floatY;
+                card.lookAt(camera.position);
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        function onGalleryResize() {
+            if (!galleryWrapper || !camera || !renderer) return;
+
+            const dims = getGalleryDimensions();
+
+            if (dims.width > 0 && dims.height > 0) {
+                camera.aspect = dims.width / dims.height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(dims.width, dims.height);
+            }
+        }
+
+        // Event listeners untuk interaksi 3D gallery
+        function setupGalleryInteraction() {
+            galleryContainer.addEventListener('click', (event) => {
+                const dims = getGalleryDimensions();
+                if (dims.width <= 0 || dims.height <= 0) return;
+
+                const rect = galleryContainer.getBoundingClientRect();
+                const mouse = new THREE.Vector2(
+                    ((event.clientX - rect.left) / dims.width) * 2 - 1,
+                    -((event.clientY - rect.top) / dims.height) * 2 + 1
+                );
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(mouse, camera);
+
+                const intersects = raycaster.intersectObjects(photoMeshes);
+                if (intersects.length > 0) {
+                    const clickedMesh = intersects[0].object;
+                    const photoIndex = clickedMesh.userData.photoIndex;
+                    if (photoIndex !== undefined && photoIndex < photos.length) {
+                        openModal(photoIndex);
+                    }
+                }
+            });
+
+            galleryContainer.addEventListener('mousemove', (event) => {
+                const dims = getGalleryDimensions();
+                if (dims.width <= 0 || dims.height <= 0) return;
+
+                const rect = galleryContainer.getBoundingClientRect();
+                const mouse = new THREE.Vector2(
+                    ((event.clientX - rect.left) / dims.width) * 2 - 1,
+                    -((event.clientY - rect.top) / dims.height) * 2 + 1
+                );
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(mouse, camera);
+
+                const intersects = raycaster.intersectObjects(photoMeshes);
+
+                photoMeshes.forEach(mesh => {
+                    mesh.scale.set(1, 1, 1);
+                    if (mesh.material && mesh.material.emissiveIntensity !== undefined) {
+                        mesh.material.emissiveIntensity = 0.15;
+                    }
+                });
+
+                if (intersects.length > 0) {
+                    const hoveredMesh = intersects[0].object;
+                    hoveredMesh.scale.set(1.1, 1.1, 1.1);
+                    if (hoveredMesh.material && hoveredMesh.material.emissiveIntensity !== undefined) {
+                        hoveredMesh.material.emissiveIntensity = 0.4;
+                    }
+                    galleryContainer.style.cursor = 'pointer';
+                } else {
+                    galleryContainer.style.cursor = 'grab';
+                }
+            });
+
+            // Touch support untuk mobile
+            galleryContainer.addEventListener('touchstart', (event) => {
+                if (event.touches.length === 1) {
+                    galleryContainer.style.cursor = 'grabbing';
+                }
+            }, { passive: true });
+
+            galleryContainer.addEventListener('touchend', () => {
+                galleryContainer.style.cursor = 'grab';
+            });
+        }
+
+        // =============================================
+        // UPLOAD FOTO
+        // =============================================
+        const photoFileInput = document.getElementById('photoFile');
+        const previewImage = document.getElementById('previewImage');
+        const photoTitleInput = document.getElementById('photoTitle');
+        const photoDescInput = document.getElementById('photoDesc');
+        const uploadBtn = document.getElementById('uploadPhoto');
+
+        photoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewImage.src = event.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        uploadBtn.addEventListener('click', () => {
+            const file = photoFileInput.files[0];
+            const title = photoTitleInput.value.trim();
+            const desc = photoDescInput.value.trim();
+
+            if (!file) { showToast('Pilih foto terlebih dahulu!', 'error'); return; }
+            if (!title) { showToast('Masukkan judul foto!', 'error'); return; }
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const newPhoto = {
+                    src: event.target.result,
+                    title: title,
+                    desc: desc || 'Momen spesial bersama さん'
+                };
+                photos.push(newPhoto);
+                // Preload gambar baru
+                preloadImage(newPhoto.src);
+                savePhotos();
+
+                createPhotoMeshes();
+                rebuildSlider();
+
+                photoFileInput.value = '';
+                previewImage.style.display = 'none';
+                photoTitleInput.value = '';
+                photoDescInput.value = '';
+
+                showToast('Foto berhasil ditambahkan! ❤️', 'success');
+                createConfettiBurst();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // =============================================
+        // HAPUS FOTO
+        // =============================================
+        function deletePhoto(index) {
+            if (confirm('Apakah kamu yakin ingin menghapus foto ini?')) {
+                photos.splice(index, 1);
+                savePhotos();
+
+                createPhotoMeshes();
+                rebuildSlider();
+
+                showToast('Foto berhasil dihapus', 'info');
+            }
+        }
+
+        // =============================================
+        // EDIT FOTO
+        // =============================================
+        let editingIndex = -1;
+        const editModal = document.getElementById('editModal');
+        const editPhotoTitle = document.getElementById('editPhotoTitle');
+        const editPhotoDesc = document.getElementById('editPhotoDesc');
+        const saveEditBtn = document.getElementById('saveEdit');
+        const cancelEditBtn = document.getElementById('cancelEdit');
+
+        function editPhoto(index) {
+            editingIndex = index;
+            editPhotoTitle.value = photos[index].title;
+            editPhotoDesc.value = photos[index].desc;
+            editModal.style.display = 'flex';
+        }
+
+        saveEditBtn.addEventListener('click', () => {
+            if (editingIndex < 0) return;
+            const newTitle = editPhotoTitle.value.trim();
+            const newDesc = editPhotoDesc.value.trim();
+            if (!newTitle) { showToast('Judul tidak boleh kosong!', 'error'); return; }
+
+            photos[editingIndex].title = newTitle;
+            photos[editingIndex].desc = newDesc || 'Momen spesial bersama さん';
+            savePhotos();
+
+            createPhotoMeshes();
+            rebuildSlider();
+
+            editModal.style.display = 'none';
+            showToast('Foto berhasil diupdate! ✨', 'success');
+            editingIndex = -1;
+        });
+
+        cancelEditBtn.addEventListener('click', () => {
+            editModal.style.display = 'none';
+            editingIndex = -1;
+        });
+
+        // =============================================
+        // CONFETTI BURST
+        // =============================================
+        function createConfettiBurst() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ff6b8b', '#ffd166', '#a1c4fd', '#4CAF50', '#FF9800', '#9C27B0', '#00BCD4'];
+
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.5) * 15 - 5,
+                    size: Math.random() * 8 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1,
+                    gravity: 0.1 + Math.random() * 0.1
+                });
+            }
+
+            let frameCount = 0;
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, idx) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rotation += p.rotationSpeed;
+                    p.opacity -= 0.005;
+
+                    if (p.opacity <= 0 || frameCount > 120) {
+                        particles.splice(idx, 1);
+                        return;
+                    }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                });
+                frameCount++;
+                if (particles.length > 0 && frameCount < 150) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // =============================================
+        // SLIDER GALLERY
+        // =============================================
+        let currentSlide = 0;
+        const PHOTOS_PER_SLIDE = 10;
+        let totalSlides = Math.ceil(photos.length / PHOTOS_PER_SLIDE);
+
+        function rebuildSlider() {
+            const slider = document.getElementById('slider');
+            const indicators = document.getElementById('sliderIndicators');
+
+            slider.innerHTML = '';
+            indicators.innerHTML = '';
+            totalSlides = Math.ceil(photos.length / PHOTOS_PER_SLIDE);
+
+            for (let i = 0; i < totalSlides; i++) {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+
+                const startIndex = i * PHOTOS_PER_SLIDE;
+                const endIndex = Math.min(startIndex + PHOTOS_PER_SLIDE, photos.length);
+
+                for (let j = startIndex; j < endIndex; j++) {
+                    const photo = photos[j];
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-img-container">
+                            <img src="${photo.src}" alt="${escapeHtml(photo.title)}" loading="lazy">
+                            <div class="card-actions">
+                                <button class="card-action-btn edit-btn" title="Edit" data-index="${j}">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                                <button class="card-action-btn delete" title="Hapus" data-index="${j}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>${escapeHtml(photo.title)}</h4>
+                            <p>${escapeHtml(photo.desc)}</p>
+                        </div>
+                    `;
+                    card.addEventListener('click', (e) => {
+                        if (!e.target.closest('.card-action-btn')) openModal(j);
+                    });
+                    slide.appendChild(card);
+                }
+
+                slider.appendChild(slide);
+            }
+
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    editPhoto(parseInt(btn.dataset.index));
+                });
+            });
+
+            document.querySelectorAll('.card-action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deletePhoto(parseInt(btn.dataset.index));
+                });
+            });
+
+            currentSlide = Math.min(currentSlide, totalSlides - 1);
+            if (currentSlide < 0) currentSlide = 0;
+            updateSlidePosition();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function renderIndicators(current, total) {
+            const indicatorsContainer = document.querySelector('.slider-indicators');
+            const maxVisible = 15;
+
+            let start = Math.max(0, current - Math.floor(maxVisible / 2));
+            let end = start + maxVisible;
+
+            if (end > total) {
+                end = total;
+                start = Math.max(0, end - maxVisible);
+            }
+
+            indicatorsContainer.innerHTML = '';
+
+            for (let i = start; i < end; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'indicator' + (i === current ? ' active' : '');
+                dot.addEventListener('click', () => goToSlide(i));
+                indicatorsContainer.appendChild(dot);
+            }
+        }
+
+        function updateSlidePosition() {
+            const slider = document.getElementById('slider');
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            renderIndicators(currentSlide, totalSlides);
+        }
+
+        function goToSlide(slideIndex) { currentSlide = slideIndex;
+            updateSlidePosition(); }
+
+        function nextSlide() { if (totalSlides > 0) goToSlide((currentSlide + 1) % totalSlides); }
+
+        function prevSlide() { if (totalSlides > 0) goToSlide((currentSlide - 1 + totalSlides) % totalSlides); }
+
+        // =============================================
+        // MODAL
+        // =============================================
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = document.getElementById('closeModal');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        let currentPhotoIndex = 0;
+
+        function openModal(index) {
+            currentPhotoIndex = index;
+            modalImg.src = photos[currentPhotoIndex].src;
+            modal.style.display = 'flex';
+            createConfettiBurst();
+        }
+
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+            modalImg.src = photos[currentPhotoIndex].src;
+        }
+
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+            modalImg.src = photos[currentPhotoIndex].src;
+        }
+
+        function closeModalFunc() { modal.style.display = 'none'; }
+
+        modalPrev.addEventListener('click', prevPhoto);
+        modalNext.addEventListener('click', nextPhoto);
+        closeModal.addEventListener('click', closeModalFunc);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModalFunc(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (modal.style.display === 'flex') {
+                if (e.key === 'ArrowLeft') prevPhoto();
+                if (e.key === 'ArrowRight') nextPhoto();
+                if (e.key === 'Escape') closeModalFunc();
+            }
+            if (editModal.style.display === 'flex' && e.key === 'Escape') {
+                editModal.style.display = 'none';
+                editingIndex = -1;
+            }
+        });
+
+        // =============================================
+        // BACKGROUND EFFECTS
+        // =============================================
+        const heartsContainer = document.getElementById('hearts');
+        const bubblesContainer = document.getElementById('bubbles');
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+        const sparklesContainer = document.getElementById('sparkles');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (8 + Math.random() * 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.background = `hsl(${330 + Math.random() * 30}, 80%, ${60 + Math.random() * 20}%)`;
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 13000);
+        }
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = 10 + Math.random() * 30;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.animationDuration = (10 + Math.random() * 10) + 's';
+            bubble.style.animationDelay = Math.random() * 5 + 's';
+            bubble.style.background =
+                `rgba(${200 + Math.random() * 55},${150 + Math.random() * 50},${200 + Math.random() * 55},0.3)`;
+            bubblesContainer.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 20000);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['❤', '💕', '💖', '💗', '💝', '💞', '✨', '💫'][Math.floor(Math.random() * 8)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+            floatingHeartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            const w = (4 + Math.random() * 6) + 'px';
+            sparkle.style.width = w;
+            sparkle.style.height = w;
+            sparklesContainer.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 7000);
+        }
+
+        setInterval(createHeart, 300);
+        setInterval(createBubble, 500);
+        setInterval(createFloatingHeart, 800);
+        setInterval(createSparkle, 200);
+
+        // =============================================
+        // THEME TOGGLE
+        // =============================================
+        const themeToggle = document.getElementById('themeToggle');
+        const themes = [
+            'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a1c4fd 100%)',
+            'linear-gradient(135deg, #a8e6cf 0%, #dcedc1 50%, #ffd3b6 100%)',
+            'linear-gradient(135deg, #ffaaa5 0%, #ff8b94 50%, #ff6b8b 100%)',
+            'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #d4fc79 100%)',
+            'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
+            'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 50%, #f3e7e9 100%)'
+        ];
+        let currentTheme = 0;
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = (currentTheme + 1) % themes.length;
+            document.body.style.background = themes[currentTheme];
+            showToast('Tema berhasil diganti! 🎨', 'info');
+        });
+
+        // =============================================
+        // FAB
+        // =============================================
+        const fab = document.getElementById('fab');
+        let fabClickCount = 0,
+            fabClickTimer;
+
+        fab.addEventListener('click', () => {
+            createConfettiBurst();
+            music.play().catch(() => {});
+            updateMusicStatus('Musik latar sedang diputar', '#4CAF50');
+
+            fabClickCount++;
+            if (fabClickCount === 3) {
+                clearTimeout(fabClickTimer);
+                fabClickCount = 0;
+                createConfettiBurst();
+                setTimeout(createConfettiBurst, 500);
+                setTimeout(createConfettiBurst, 1000);
+                showToast('💖💖💖 Aku Sayang Kamu! 💖💖💖', 'success');
+            } else {
+                clearTimeout(fabClickTimer);
+                fabClickTimer = setTimeout(() => {
+                    fabClickCount = 0;
+                    showToast('Semoga harimu menyenangkan! 💖', 'success');
+                }, 500);
+            }
+        });
+
+        // =============================================
+        // PROGRESS BAR
+        // =============================================
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.width = ((window.scrollY / windowHeight) * 100) + '%';
+        });
+
+        // =============================================
+        // SWIPE MOBILE
+        // =============================================
+        let touchStartX = 0,
+            touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) nextSlide();
+            else if (touchEndX > touchStartX + swipeThreshold) prevSlide();
+        }, { passive: true });
+
+        // =============================================
+        // INISIALISASI SEMUA — SEGERA, TANPA MENUNGGU WINDOW.LOAD
+        // =============================================
+        function initAll() {
+            // Inisialisasi 3D gallery SEGERA (DOM sudah siap karena module deferred)
+            initModern3DGallery();
+            setupGalleryInteraction();
+
+            // Rebuild slider
+            rebuildSlider();
+
+            // Event listeners untuk slider
+            document.getElementById('prevBtn').addEventListener('click', prevSlide);
+            document.getElementById('nextBtn').addEventListener('click', nextSlide);
+
+            // Konfeti awal
+            setTimeout(createConfettiBurst, 1500);
+        }
+
+        // Jalankan inisialisasi SEGERA — DOM sudah fully parsed
+        // (module scripts are deferred, so DOM is ready)
+        initAll();
+
+        // Catatan: initModern3DGallery dipanggil di dalam initAll()
+        // yang berjalan segera setelah module ini dieksekusi.
+        // #mainContent menggunakan visibility:hidden sehingga layout
+        // tetap terhitung dan Three.js mendapat dimensi yang valid.
+    </script>
+
+    <!-- Splash Screen Script (plain JS, runs immediately) -->
+    <script>
+        // ============================================================
+        // SPLASH SCREEN - Heart animation + particles
+        // ============================================================
+        (function() {
+            const canvas = document.getElementById('splashCanvas');
+            const ctx = canvas.getContext('2d');
+            let angle = 0;
+            const NUM_STEPS = 70;
+            const TEXT = 'I love you';
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function heartX(t) { return 16 * Math.pow(Math.sin(t), 3); }
+
+            function heartY(t) { return 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); }
+
+            let animId;
+
+            function drawHeart() {
+                const W = canvas.width,
+                    H = canvas.height;
+                const cx = W / 2,
+                    cy = H / 2 - H * 0.08;
+                const FIT = Math.min(W, H) * 0.85;
+                const SCALE = FIT / 32;
+                const FONT_SIZE = Math.max(8, Math.round(SCALE * 1.05));
+
+                ctx.clearRect(0, 0, W, H);
+                ctx.font = `bold ${FONT_SIZE}px 'Dancing Script', cursive`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+
+                const tw = ctx.measureText(TEXT).width;
+                const th = FONT_SIZE * 1.2;
+
+                for (let i = 0; i < NUM_STEPS; i++) {
+                    const t = i * (2 * Math.PI / NUM_STEPS) + (angle * Math.PI / 180);
+                    const x = heartX(t);
+                    const y = heartY(t);
+                    const px = x * SCALE + cx - tw / 2;
+                    const py = -y * SCALE + cy - th / 2;
+
+                    const hue = 330 + Math.sin(angle * 0.04 + i * 0.09) * 20;
+                    ctx.fillStyle = `hsl(${hue}, 95%, 62%)`;
+                    ctx.shadowColor = `hsla(${hue}, 95%, 70%, 0.6)`;
+                    ctx.shadowBlur = 8;
+                    ctx.fillText(TEXT, px, py);
+                }
+                ctx.shadowBlur = 0;
+                angle += 0.15;
+                animId = requestAnimationFrame(drawHeart);
+            }
+            drawHeart();
+
+            // --- Floating particles ---
+            const splash = document.getElementById('splashScreen');
+            const PARTICLE_SYMBOLS = ['❤', '💕', '💖', '✨', '💗', '🌸', '💫', '·'];
+            const PARTICLE_COLORS = ['#ff6b8b', '#ffb3c6', '#ffffff', '#ffd6e0', '#a1c4fd', '#ffc8dd'];
+
+            function spawnParticle() {
+                const el = document.createElement('div');
+                el.className = 'splash-particle';
+                const sym = PARTICLE_SYMBOLS[Math.floor(Math.random() * PARTICLE_SYMBOLS.length)];
+                const size = 10 + Math.random() * 22;
+                el.textContent = sym;
+                el.style.fontSize = size + 'px';
+                el.style.color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+                el.style.left = (Math.random() * 100) + 'vw';
+                const dur = 7 + Math.random() * 9;
+                el.style.animationDuration = dur + 's';
+                el.style.animationDelay = (Math.random() * 3) + 's';
+                splash.appendChild(el);
+                setTimeout(() => el.remove(), (dur + 3) * 1000);
+            }
+            for (let i = 0; i < 18; i++) setTimeout(spawnParticle, i * 200);
+            const particleTimer = setInterval(spawnParticle, 700);
+
+            // --- Dismiss ---
+            window.dismissSplash = function() {
+                cancelAnimationFrame(animId);
+                clearInterval(particleTimer);
+
+                const splashEl = document.getElementById('splashScreen');
+                const mainEl = document.getElementById('mainContent');
+
+                splashEl.classList.add('fade-out');
+                // Gunakan visibility:visible (bukan display:block) 
+                // agar layout 3D gallery tetap terhitung sejak awal
+                mainEl.style.visibility = 'visible';
+                document.body.classList.remove('splash-lock');
+
+                // Trigger resize pada 3D gallery (jika sudah diinisialisasi)
+                if (typeof window.dispatchEvent === 'function') {
+                    window.dispatchEvent(new Event('resize'));
+                }
+
+                // Start music after transition
+                setTimeout(() => {
+                    splashEl.style.display = 'none';
+                    const music = document.getElementById('bgMusic');
+                    if (music) {
+                        music.play().catch(() => {});
+                    }
+                    // Trigger resize sekali lagi setelah splash benar-benar hilang
+                    window.dispatchEvent(new Event('resize'));
+                }, 950);
+            };
+        })();
+    </script>
+
+</body>
+</html>
